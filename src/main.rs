@@ -35,8 +35,25 @@ impl Deck {
 
         Deck { cards }
     }
+
+    fn shuffle(&mut self) {
+        let mut range = rng();
+        self.cards.shuffle(&mut range);
+    }
+
+    fn deal(&mut self, num_cards: usize) -> Vec<Card> {
+        self.cards.split_off(self.cards.len() - num_cards)
+    }
 }
+
 fn main() {
-    let deck = Deck::new();
+    // Even of nested data is being mutated/manipulated
+    // mut is required for binding `deck`
+    // method `shuffle()` will changed the order of cards
+    let mut deck = Deck::new();
+    deck.shuffle();
     println!("Here is your deck: {:#?}", deck);
+
+    let dealt_cards = deck.deal(5);
+    println!("Dealt cards are: {:#?}", dealt_cards)
 }
